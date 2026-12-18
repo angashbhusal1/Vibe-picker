@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="Follow a new question, take a different path, and see where your curiosity goes.">
+  <title>Curious vibes — Vibe Picker</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="tracks.js" defer></script>
+  <script src="playlists.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="interactions.js" defer></script>
+  <script src="scroll.js" defer></script>
+</head>
+<body data-page="mood" data-mood="curious">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div id="page-top" tabindex="-1"></div>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 2.5c2.5 0 3.3 3 2.7 5.2 2-1.1 5.1-.8 6.1 1.4 1.1 2.3-.9 4.1-3.2 4.7 1.8 1.5 2.5 4.2.8 5.9-1.8 1.8-4.5 1-6.4-.7-1.8 1.7-4.5 2.5-6.3.7-1.7-1.7-1-4.4.8-5.9-2.3-.6-4.3-2.4-3.2-4.7 1-2.2 4.1-2.5 6.1-1.4C8.8 5.5 9.5 2.5 12 2.5Z" fill="currentColor"/><circle cx="12" cy="12" r="2.3" fill="#29223d"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11v15l-5.5-3.7-5.5 3.7z"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c4 0 6 10 10 10h5m-3-3 3 3-3 3M3 17h3c1.7 0 3.1-1.7 4.4-4M13.6 9c.8-1.2 1.6-2 2.4-2h5m-3-3 3 3-3 3"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4.5v14m-6-6 6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19.5v-14m-6 6 6-6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M4.5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19.5 12h-14m6-6-6 6 6 6"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6.5" cy="17.5" rx="2.5" ry="2"/><ellipse cx="17.5" cy="15.5" rx="2.5" ry="2"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17h1.5c1.5 0 2.2-1.6 1.3-2.7-.8-1.1-.2-2.6 1.3-2.6h1.2c2.2 0 3.2-2 3.2-4C20.5 7 16.7 3.5 12 3.5Z"/><circle cx="8" cy="9" r=".9"/><circle cx="12" cy="7.5" r=".9"/><circle cx="16" cy="9.5" r=".9"/><circle cx="7" cy="13" r=".9"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2.5 2.1 7.4 7.4 2.1-7.4 2.1-2.1 7.4-2.1-7.4L2.5 12l7.4-2.1z"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5 10-10"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4.5 11 7.5-11 7.5z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9c2 2 2 4 0 6m2-9c4 3 4 9 0 12"/></symbol></svg>
+  
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Vibe Picker home"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-flower"/></svg></span><span>Vibe Picker<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html" >Discover</a>
+      <a class="nav-link saved-nav " href="saved.html"  aria-label="Saved vibes" title="Saved vibes"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="full-label">Saved vibes</span><span class="short-label">Saved</span><span class="count" id="saved-count" hidden>0</span></a>
+      <button class="surprise-btn js-only" id="surprise" type="button" aria-label="Surprise me" title="Surprise me"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span class="full-label">Surprise me</span><span class="short-label">Surprise</span></button>
+    </nav>
+  </div></header>
+  <main class="page-shell" id="main-content" tabindex="-1">
+    
+  <div class="mood-page" style="--theme-dark:#283454;--theme-mid:#496fa0;--theme-accent:#bcdcfb;--theme-soft:#bed5f1">
+    <a class="back-link" href="index.html#mood-board"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg> All moods</a>
+    <section class="mood-hero" aria-labelledby="mood-hero-title">
+      <div class="mood-hero-copy"><div class="eyebrow hero-eyebrow"><span class="live-dot"></span> VIBE 08 / 08</div>
+        <h1 id="mood-hero-title">Curious <em>vibes.</em></h1>
+        <p>Follow a new question, take a different path, and see where your curiosity goes.</p><a class="hero-button" href="#radio">Explore this vibe <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="mood-scene" aria-hidden="true"><svg class="scene-ornament" viewBox="0 0 400 260" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <ellipse cx="200" cy="130" rx="150" ry="98" transform="rotate(-16 200 130)"/>
+    <ellipse cx="200" cy="130" rx="127" ry="81" transform="rotate(-16 200 130)" stroke-dasharray="3 6"/>
+    <ellipse cx="200" cy="130" rx="105" ry="65" transform="rotate(-16 200 130)"/>
+  </g>
+  <g fill="currentColor"><path d="m59 48 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM341 180l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM316 39l1.5 4.5L322 45l-4.5 1.5L316 51l-1.5-4.5L310 45l4.5-1.5z"/><circle cx="87" cy="200" r="2"/><circle cx="361" cy="80" r="2"/></g>
+</svg><div class="scene-art"><svg viewBox="0 0 140 120" aria-hidden="true"><g stroke="#3d3048" stroke-width="2.2" stroke-linejoin="round"><circle cx="72" cy="60" r="43" fill="#e1ab65"/><circle cx="72" cy="60" r="36" fill="#f7dfad"/>
+    <circle cx="72" cy="60" r="29" fill="#f8ebc9" stroke="#aa795c" stroke-width="1.5" stroke-dasharray="2 3"/>
+    <g class="compass-needle"><path d="m82 34-5 32-23 20 7-32z" fill="#db796f"/><path d="m82 34-10 26-18 26 7-32z" fill="#7b7db9"/></g>
+    <circle cx="72" cy="60" r="4" fill="#f4c87d"/><path d="M72 27v5m0 56v5M39 60h5m56 0h5" fill="none" stroke-linecap="round"/>
+    <path d="m116 14 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z" fill="#fff0a4"/></g></svg></div><span class="scene-caption">Explorer compass</span></div>
+    </section>
+    <section class="radio-panel" id="radio" aria-labelledby="radio-heading">
+    <div class="radio-disc" aria-hidden="true"><span><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span></div>
+    <div class="radio-info">
+      <div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> MOOD RADIO <span class="radio-count" id="radio-count">01 / 05</span></div>
+      <h2 id="radio-heading">Open Compass</h2>
+      <p id="radio-description">Playful chimes with an exploratory rhythm.</p>
+      <div class="radio-meter" aria-hidden="true"><span style="--bar:8px;--delay:0s"></span><span style="--bar:15px;--delay:-0.09s"></span><span style="--bar:10px;--delay:-0.18s"></span><span style="--bar:22px;--delay:-0.27s"></span><span style="--bar:13px;--delay:-0.36s"></span><span style="--bar:19px;--delay:-0.44999999999999996s"></span><span style="--bar:27px;--delay:-0.54s"></span><span style="--bar:12px;--delay:-0.63s"></span><span style="--bar:20px;--delay:-0.72s"></span><span style="--bar:15px;--delay:-0.8099999999999999s"></span><span style="--bar:24px;--delay:-0.8999999999999999s"></span><span style="--bar:11px;--delay:-0.99s"></span><span style="--bar:17px;--delay:-1.08s"></span><span style="--bar:8px;--delay:-1.17s"></span></div>
+    </div>
+    <div class="radio-controls">
+      <button class="dark-button js-only" id="radio-play" type="button" aria-label="Play instrumental"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Play</span></button>
+      <button class="outline-button js-only" id="radio-shuffle" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg> Shuffle</button>
+      <span class="radio-status" id="radio-status" role="status" aria-live="polite">Ready to play</span>
+    </div>
+    <div class="radio-settings">
+      <label class="track-select">Track <select id="radio-track" aria-label="Choose an instrumental track"><option value="0">Open Compass</option><option value="1">Pocket Atlas</option><option value="2">New Trail</option><option value="3">Hidden Page</option><option value="4">Field Notes</option></select></label>
+      <label class="volume-control"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg> <span>Volume</span><input id="radio-volume" type="range" min="0" max="100" value="65"></label>
+    </div>
+    <p class="radio-credit">Synthesized in your browser · No sampled recordings · <a href="audio-notes.html">Audio notes</a></p>
+    <noscript><p class="small-note">Enable JavaScript to play the original instrumental tracks.</p></noscript>
+  </section>
+    <section class="spotify-section" aria-labelledby="spotify-title">
+    <div class="section-heading"><div><div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> EXTERNAL PLAYLISTS</div>
+      <h2 id="spotify-title">Spotify picks</h2><p>Two playlists picked at random for this mood.</p></div>
+      <button class="outline-button js-only" id="spotify-shuffle" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg> Shuffle picks</button>
+    </div>
+    <div class="spotify-list" id="spotify-list"><a class="spotify-pick" href="https://open.spotify.com/playlist/37i9dQZF1DXdfOcg1fm0VG" target="_blank" rel="noopener noreferrer" aria-label="Open Video Game Soundtracks on Spotify">
+    <span class="spotify-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span>
+    <span class="spotify-pick-text"><span class="spotify-label">SPOTIFY PLAYLIST</span><strong>Video Game Soundtracks</strong></span>
+    <span class="spotify-open" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
+  </a>
+<a class="spotify-pick" href="https://open.spotify.com/playlist/37i9dQZF1DWXLeA8Omikj7" target="_blank" rel="noopener noreferrer" aria-label="Open Brain Food on Spotify">
+    <span class="spotify-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span>
+    <span class="spotify-pick-text"><span class="spotify-label">SPOTIFY PLAYLIST</span><strong>Brain Food</strong></span>
+    <span class="spotify-open" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
+  </a></div>
+    <p class="small-note spotify-note">Spotify playlists are external and may contain copyrighted music. <a href="audio-notes.html">Audio notes</a></p>
+  </section>
+    <section class="mix-section" id="mix" aria-labelledby="mix-title">
+      <div class="section-heading mix-heading"><div><div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> YOUR MIX</div>
+        <h2 id="mix-title">Your curious mix</h2><p>A soundtrack, palette, and activity for this mood.</p></div>
+        <div class="mix-actions">
+          <button class="outline-button js-only" id="remix" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg> Remix</button>
+          <button class="dark-button js-only" id="save-mix" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg> <span>Save vibe</span></button>
+        </div>
+      </div>
+      <div id="mix-content"><div class="mix-grid">
+    <article class="mix-card music-card"><span class="mix-icon"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span>
+      <div class="eyebrow">SPOTIFY SEARCH</div><h3 id="music-title">Discovery Mode</h3>
+      <p id="music-description">Playful instrumental sounds for exploring a new idea.</p>
+      <a id="music-link" class="text-link" href="https://open.spotify.com/search/playful%20instrumental%20discovery%20music" target="_blank" rel="noopener noreferrer">Explore on Spotify <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </article>
+    <article class="mix-card palette-card"><span class="mix-icon"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg></span>
+      <div class="eyebrow">COLOR PALETTE</div><h3>Explorer Blue</h3>
+      <div class="swatches" id="swatches"><button class="swatch js-copy" type="button" data-color="#344A78" aria-label="Copy #344A78"><span class="swatch-color" style="background:#344A78"></span><span class="swatch-code">#344A78</span></button><button class="swatch js-copy" type="button" data-color="#627DB1" aria-label="Copy #627DB1"><span class="swatch-color" style="background:#627DB1"></span><span class="swatch-code">#627DB1</span></button><button class="swatch js-copy" type="button" data-color="#91B6DB" aria-label="Copy #91B6DB"><span class="swatch-color" style="background:#91B6DB"></span><span class="swatch-code">#91B6DB</span></button><button class="swatch js-copy" type="button" data-color="#E9B374" aria-label="Copy #E9B374"><span class="swatch-color" style="background:#E9B374"></span><span class="swatch-code">#E9B374</span></button><button class="swatch js-copy" type="button" data-color="#F4DEB4" aria-label="Copy #F4DEB4"><span class="swatch-color" style="background:#F4DEB4"></span><span class="swatch-code">#F4DEB4</span></button></div>
+      <p class="small-note">Select a color to copy its hex code.</p>
+    </article>
+    <article class="mix-card activity-card"><span class="mix-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+      <div class="eyebrow">TRY THIS</div><h3 id="activity-title">Follow a question</h3>
+      <p id="activity-description">Write down one thing you have wondered about lately and spend ten minutes learning about it.</p>
+    </article>
+  </div></div>
+      <noscript><p class="small-note">Enable JavaScript to remix, save vibes, and copy colors.</p></noscript>
+    </section>
+    <section class="related-section" aria-labelledby="related-title">
+      <div class="section-heading"><div><div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> KEEP EXPLORING</div>
+        <h2 id="related-title">More moods</h2></div><a class="outline-button" href="index.html#mood-board">All moods <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+      <div class="mood-grid related-grid"><a class="mood-card" href="chill.html" style="--card-color:#bce7e4">
+    <span class="card-number" aria-hidden="true">01</span>
+    
+    <span class="card-art"><svg viewBox="0 0 140 120" aria-hidden="true"><g stroke="#3d3048" stroke-width="2.2" stroke-linejoin="round"><g class="sun-orb"><circle cx="88" cy="38" r="22" fill="#ffad77"/><path d="M88 11v-5m22 13 4-4m1 23h6M68 19l-4-4" fill="none" stroke-linecap="round"/></g>
+    <g class="wave-shapes"><path d="M10 69c15-14 27-16 44-6 16 10 24 7 38-2 14-9 25-6 39 4v20H10z" fill="#77c9ca"/>
+    <path d="M10 79c14-10 29-13 44-4 15 9 27 8 40-1 13-9 24-7 37 2v16c-20 9-37 9-57 3-25-7-45-5-64 3z" fill="#4baeb6"/>
+    <path d="M14 87c16-7 29-8 43-2m15 1c10 3 18 2 29-4 9-5 17-5 25-2M25 100c17-5 31-5 45-2 19 5 35 5 54-2" fill="none" stroke="#d7f6e8" stroke-width="2" stroke-linecap="round"/></g></g></svg></span>
+    <span class="card-copy"><strong>Chill</strong><small>Slow down and unwind</small></span>
+    <span class="card-arrow" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></span>
+  </a>
+<a class="mood-card" href="focus.html" style="--card-color:#fbe0a0">
+    <span class="card-number" aria-hidden="true">02</span>
+    
+    <span class="card-art"><svg viewBox="0 0 140 120" aria-hidden="true"><g stroke="#3d3048" stroke-width="2.2" stroke-linejoin="round"><g class="book-stack"><g transform="rotate(-8 72 66)"><path d="M24 77l68-11 29 15-66 14-31-13z" fill="#9e81d2"/><path d="M25 77l30 12 64-12v8L55 99 25 85z" fill="#eee2c5"/><path d="M55 89v10m7-8 49-11m-48 15 46-10" fill="none" stroke-width="1.2"/>
+    <path d="M20 59l71-15 31 18-72 16-30-13z" fill="#f38b70"/><path d="M21 59l29 13 71-15v8L50 81 21 67z" fill="#fff1cc"/><path d="M50 72v9m8-7 53-11" fill="none" stroke-width="1.2"/>
+    <path d="M24 40l68-14 27 16-68 16z" fill="#f8ad42"/><path d="M24 40l27 13 68-15v8L51 62 24 48z" fill="#fff0c2"/><path d="M51 53v9m8-7 49-11" fill="none" stroke-width="1.2"/>
+    <path d="m77 45 11-2v18l-5-3-6 6z" fill="#b897e6"/></g></g><path d="m111 12 2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z" fill="#fff0a4"/></g></svg></span>
+    <span class="card-copy"><strong>Focus</strong><small>Get into your flow</small></span>
+    <span class="card-arrow" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></span>
+  </a>
+<a class="mood-card" href="happy.html" style="--card-color:#f7bfd2">
+    <span class="card-number" aria-hidden="true">03</span>
+    
+    <span class="card-art"><svg viewBox="0 0 140 120" aria-hidden="true"><g stroke="#3d3048" stroke-width="2.2" stroke-linejoin="round"><g class="flower-head"><g transform="translate(72 59)"><ellipse cx="0" cy="-27" rx="12" ry="20" transform="rotate(0)" fill="#ff9fbd"/><ellipse cx="0" cy="-27" rx="12" ry="20" transform="rotate(45)" fill="#f58aab"/><ellipse cx="0" cy="-27" rx="12" ry="20" transform="rotate(90)" fill="#ff9fbd"/><ellipse cx="0" cy="-27" rx="12" ry="20" transform="rotate(135)" fill="#f58aab"/><ellipse cx="0" cy="-27" rx="12" ry="20" transform="rotate(180)" fill="#ff9fbd"/><ellipse cx="0" cy="-27" rx="12" ry="20" transform="rotate(225)" fill="#f58aab"/><ellipse cx="0" cy="-27" rx="12" ry="20" transform="rotate(270)" fill="#ff9fbd"/><ellipse cx="0" cy="-27" rx="12" ry="20" transform="rotate(315)" fill="#f58aab"/>
+    <circle r="23" fill="#ffd46f"/><path d="M-12 1c2-3 5-3 7 0m10 0c2-3 5-3 7 0M-8 8c5 7 13 7 18 0" fill="none" stroke-linecap="round" stroke-width="2.7"/><circle cx="-13" cy="7" r="3" fill="#ed8d72" stroke="none"/><circle cx="14" cy="7" r="3" fill="#ed8d72" stroke="none"/></g></g>
+    <path d="m121 18 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5zM20 80l1.5 4.5L26 86l-4.5 1.5L20 92l-1.5-4.5L14 86l4.5-1.5z" fill="#fff0a4"/></g></svg></span>
+    <span class="card-copy"><strong>Happy</strong><small>Turn up the sunshine</small></span>
+    <span class="card-arrow" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></span>
+  </a></div>
+    </section>
+  </div>
+    <footer class="site-footer">
+  <div class="footer-brand"><span class="footer-mark"><svg class="icon" aria-hidden="true"><use href="#i-flower"/></svg></span> Vibe Picker <span class="footer-divider">·</span> Made for the moment</div>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="index.html">Discover</a><a href="saved.html">Saved vibes</a><a href="audio-notes.html">Audio notes</a><a href="#page-top">Back to top</a>
+  </nav>
+</footer>
+  </main>
+  <a class="back-to-top" href="#page-top" aria-label="Back to top" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg> <span>Top</span></a>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
